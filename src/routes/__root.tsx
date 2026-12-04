@@ -20,7 +20,7 @@ const SITE_DESC = SITE_DESCRIPTION[DEFAULT_LOCALE]
 
 /** Screenshot of the home page in the instrument theme. See README.md. */
 const OG_IMAGE = `${WEBSITE_URL}/og.png`
-const OG_IMAGE_ALT = `The ${NAME} portfolio home page: the intro line and the first project cards.`
+const OG_IMAGE_ALT = `The ${NAME} portfolio home page with an isometric laptop and the first project cards.`
 
 export const Route = createRootRoute({
   head: () => ({

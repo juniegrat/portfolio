@@ -20,6 +20,7 @@ const en = {
   'role.title': 'Design Engineer',
 
   'home.projects': 'Selected Projects',
+  'home.interfaceFigure': 'An isometric laptop with a lid that follows the pointer',
   'home.capabilities': 'What I Work On',
   'home.writing': 'Writing',
   'home.allPosts': 'All posts',
@@ -37,8 +38,15 @@ const en = {
   'blog.notFound': 'Post not found',
   'blog.notFoundBody': 'This article does not exist (yet).',
 
+  'springBench.title': 'Spring test bench',
+  'springBench.hint': 'Move the anchor again before the carriage settles to see it change course.',
+  'springBench.anchor': 'Move the anchor',
+  'springBench.target': 'Target',
+  'springBench.carriage': 'Carriage',
+
   'project.back': 'Work',
   'project.source': 'Source',
+  'project.figureParts': 'Explore the parts',
   'project.notFound': 'Case study not found',
   'project.notFoundBody': 'This project does not have a writeup yet.',
   'project.notFoundLink': 'Back to the work',
@@ -61,6 +69,8 @@ const fr: Record<MessageKey, string> = {
   'role.title': 'Ingénieur design',
 
   'home.projects': 'Projets sélectionnés',
+  'home.interfaceFigure':
+    'Un ordinateur portable en perspective isométrique dont l’écran suit le pointeur',
   'home.capabilities': 'Ce sur quoi je travaille',
   'home.writing': 'Articles',
   'home.allPosts': 'Tous les articles',
@@ -78,8 +88,16 @@ const fr: Record<MessageKey, string> = {
   'blog.notFound': 'Article introuvable',
   'blog.notFoundBody': "Cet article n'existe pas (encore).",
 
+  'springBench.title': 'Banc d’essai à ressort',
+  'springBench.hint':
+    'Déplacez de nouveau le point d’ancrage avant l’arrêt du chariot pour le voir changer de direction.',
+  'springBench.anchor': 'Déplacer le point d’ancrage',
+  'springBench.target': 'Cible',
+  'springBench.carriage': 'Chariot',
+
   'project.back': 'Projets',
   'project.source': 'Code source',
+  'project.figureParts': 'Explorer les éléments',
   'project.notFound': 'Étude de cas introuvable',
   'project.notFoundBody': "Ce projet n'a pas encore d'article dédié.",
   'project.notFoundLink': 'Retour aux projets',

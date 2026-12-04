@@ -1,6 +1,7 @@
 import { ArrowLeftIcon } from 'lucide-react'
 import type { MDXComponents } from 'mdx/types'
 import { useIntl } from 'react-intl'
+import { ProjectFigure } from '@/components/figures/project-figure'
 import { mdxComponents } from '@/components/mdx-components'
 import { PostHero } from '@/components/post-hero'
 import { PROJECTS } from '@/data'
@@ -16,6 +17,7 @@ type StudyModule = {
 }
 
 const modules = import.meta.glob<StudyModule>('../content/projects/*/*.mdx', { eager: true })
+const studyComponents: MDXComponents = { ...mdxComponents, ProjectFigure }
 
 const studies: Record<string, StudyModule> = {}
 for (const [path, mod] of Object.entries(modules)) {
@@ -86,7 +88,7 @@ export function CaseStudyPage({ slug, locale }: { slug: string; locale: Locale }
       ) : null}
 
       <main className="prose mt-6 pb-20 prose-h1:text-xl prose-h1:font-medium prose-h2:mt-12 prose-h2:scroll-m-20 prose-h2:text-lg prose-h2:font-medium prose-h3:text-base prose-h3:font-medium prose-strong:font-medium">
-        <Content components={mdxComponents} />
+        <Content components={studyComponents} />
       </main>
     </>
   )

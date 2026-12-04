@@ -1,3 +1,5 @@
+import { SpringBench } from '../../../components/figures/spring-bench'
+
 export const metadata = {
   title: 'Simulate rather than animate',
   description:
@@ -24,6 +26,8 @@ It would be easy to file this under "3D toys" and stop reading, and that would b
 Every time you write a CSS transition with a duration and an easing curve, you are animating. You have recorded a decision: this element takes 240ms to travel this distance along this curve. The recording is fine until something interrupts it. A user who grabs a sheet mid-transition, a value that changes while the previous change is still playing, a gesture that reverses direction. The timeline has no answer for any of that, so you get a snap, a fight between two tweens, or a jump back to the start.
 
 Write the same movement as a spring and the interruption is not a special case. The element has a position and a velocity, and a new target simply changes what it is heading toward while it keeps the momentum it already had. Reversal mid-flight is not a bug you handle, it is what the equations do.
+
+<SpringBench />
 
 The scroll progress bar on this page is a spring for exactly that reason, configured with its bounce set to zero. Scroll upward halfway through and it does not stutter, because there was never a timeline to abandon.
 

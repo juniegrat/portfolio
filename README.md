@@ -212,7 +212,7 @@ Loaders simplify your data fetching logic dramatically. Check out more informati
 `public/og.png` is a real 1200x630 screenshot of the home page in the instrument
 theme, not a generated card. Regenerate it whenever the home page changes shape:
 
-1. `pnpm dev`, open `http://localhost:5180/` at a 1200x630 viewport.
+1. `pnpm dev`, open `http://127.0.0.1:3001/` at a 1200x630 viewport.
 2. `localStorage.setItem('theme', 'instrument')`, reload.
 3. Hide the chrome that should not appear in a social card:
 
@@ -225,6 +225,14 @@ theme, not a generated card. Regenerate it whenever the home page changes shape:
 4. Screenshot the viewport (not the full page) to `public/og.png`.
 
 The dimensions are declared in `src/routes/__root.tsx`; keep them in sync.
+
+## Interactive figures
+
+The homepage and project case studies use [Hairline](https://github.com/lucasmarkes/hairline).
+The case-study diagrams and the spring bench in “Simulate rather than animate” use geometry generated with the
+[Anatomy kit](https://github.com/wheresryan22/anatomy/tree/1482e8469b0a9e0d8cc18ea2740a01423d29ae80).
+To regenerate the SVG paths, run `node scripts/build-project-figures.mjs "/path/to/anatomy/kit/iso-kit.mjs"` for
+the case studies or `node scripts/build-spring-bench.mjs "/path/to/anatomy/kit/iso-kit.mjs"` for the spring bench.
 
 # Demo files
 

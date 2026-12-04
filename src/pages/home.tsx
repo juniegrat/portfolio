@@ -1,6 +1,8 @@
+import { laptop } from '@lucasmarkes/hairline'
 import { XIcon } from 'lucide-react'
 import { useEffect } from 'react'
 import { useIntl } from 'react-intl'
+import { HairlineFigure } from '@/components/figures/hairline-figure'
 import { AnimatedBackground } from '@/components/ui/animated-background'
 import { Magnetic } from '@/components/ui/magnetic'
 import {
@@ -180,9 +182,18 @@ export function HomePage({ locale }: { locale: Locale }) {
   return (
     <main className="relative space-y-16 sm:space-y-24">
       <section {...enter(0)}>
-        <p className="text-balance text-lg leading-relaxed text-muted">
-          {SITE_DESCRIPTION[locale]}
-        </p>
+        <div className="grid items-center gap-5 sm:grid-cols-[minmax(0,1fr)_13rem] sm:gap-8">
+          <p className="text-pretty text-lg leading-relaxed text-muted">
+            {SITE_DESCRIPTION[locale]}
+          </p>
+          <div className="relative h-28">
+            <HairlineFigure
+              mount={laptop}
+              label={intl.formatMessage({ id: 'home.interfaceFigure' })}
+              className="absolute top-1/2 left-1/2 w-48 -translate-1/2 sm:w-full"
+            />
+          </div>
+        </div>
       </section>
 
       <section id="projects" {...enter(1)}>

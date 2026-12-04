@@ -1,3 +1,5 @@
+import { SpringBench } from '../../../components/figures/spring-bench'
+
 export const metadata = {
   title: "Simuler plutôt qu'animer",
   description:
@@ -24,6 +26,8 @@ Il serait facile de ranger cela dans les « jouets 3D » et d'arrêter la lectur
 Chaque fois que vous écrivez une transition CSS avec une durée et une courbe d'accélération, vous animez. Vous avez enregistré une décision : cet élément met 240 ms à parcourir cette distance selon cette courbe. L'enregistrement fonctionne jusqu'à ce que quelque chose l'interrompe. Un utilisateur qui attrape un panneau en pleine transition, une valeur qui change pendant que le changement précédent joue encore, un geste qui s'inverse. La timeline n'a de réponse pour aucun de ces cas : vous obtenez un à-coup, une bagarre entre deux interpolations, ou un retour brutal au début.
 
 Écrivez le même mouvement comme un ressort et l'interruption cesse d'être un cas particulier. L'élément a une position et une vitesse, et une nouvelle cible change simplement ce vers quoi il se dirige tout en conservant l'élan qu'il avait déjà. L'inversion en plein vol n'est pas un bogue à traiter, c'est ce que font les équations.
+
+<SpringBench />
 
 La barre de progression de défilement de cette page est un ressort pour exactement cette raison, configurée avec son rebond à zéro. Remontez à mi-parcours et elle ne bégaie pas, parce qu'il n'y a jamais eu de timeline à abandonner.
 
