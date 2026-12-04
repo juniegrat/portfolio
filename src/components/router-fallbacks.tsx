@@ -21,7 +21,7 @@ export function AppError({ error, reset }: ErrorComponentProps) {
     <main className="mt-24 pb-20">
       <h1 className="mb-2 text-lg font-medium text-ink">Something went wrong</h1>
       <p className="mb-6 text-muted">An unexpected error occurred. Try again, or head back home.</p>
-      {import.meta.env.DEV ? (
+      {import.meta.env.DEV && error instanceof Error ? (
         <pre className="mb-6 overflow-auto rounded-lg bg-sunken p-3 font-mono text-xs text-red-500">
           {error.message}
         </pre>
