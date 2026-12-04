@@ -4,6 +4,13 @@ import type { Localised } from '@/data'
 import { useLocale } from '@/i18n/use-locale'
 
 const ProjectHairline = lazy(() => import('./project-hairline'))
+const drawings = {
+  'design-library': lazy(() => import('./generated/design-library.gen')),
+  kalunza: lazy(() => import('./generated/kalunza.gen')),
+  asm: lazy(() => import('./generated/asm.gen')),
+  'people-lens': lazy(() => import('./generated/people-lens.gen')),
+  parley: lazy(() => import('./generated/parley.gen')),
+} satisfies Record<ProjectFigureId, React.ComponentType<{ selected: number }>>
 const HAIRLINE_LAYOUT = 'aspect-[5/4] w-24 shrink-0 sm:w-32'
 
 type Part = { label: Localised; detail: Localised }
@@ -171,7 +178,7 @@ export function ProjectFigure({ project }: { project: ProjectFigureId }) {
   const id = useId()
   const [selected, setSelected] = useState(0)
   const figure = PROJECT_FIGURES[project]
-  const asset = `/figures/projects/${project}.svg`
+  const Drawing = drawings[project]
 
   return (
     <figure
@@ -190,17 +197,9 @@ export function ProjectFigure({ project }: { project: ProjectFigureId }) {
           />
         </Suspense>
       </figcaption>
-      <svg viewBox="20 23 520 199" aria-hidden="true" className="block w-full">
-        <use href={`${asset}#base`} />
-        {figure.parts.map(({ label }, index) => (
-          <use
-            key={label.en}
-            href={`${asset}#part-${index}`}
-            data-active={index === selected}
-            className="motion-safe:transition-transform motion-safe:duration-200 data-[active=false]:[--accent:var(--ink-faint)] motion-safe:data-[active=true]:-translate-y-1"
-          />
-        ))}
-      </svg>
+      <Suspense fallback={<div className="aspect-[520/199]" aria-hidden="true" />}>
+        <Drawing selected={selected} />
+      </Suspense>
       <div className="grid gap-3 border-t border-line px-4 py-4 sm:px-5">
         <fieldset className="m-0 flex min-w-0 flex-wrap gap-2 p-0">
           <legend className="sr-only">{intl.formatMessage({ id: 'project.figureParts' })}</legend>

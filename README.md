@@ -231,7 +231,7 @@ The dimensions are declared in `src/routes/__root.tsx`; keep them in sync.
 The homepage and project case studies use [Hairline](https://github.com/lucasmarkes/hairline).
 The case-study diagrams and the spring bench in “Simulate rather than animate” use geometry generated with the
 [Anatomy kit](https://github.com/wheresryan22/anatomy/tree/1482e8469b0a9e0d8cc18ea2740a01423d29ae80).
-To regenerate the SVG paths, run `node scripts/build-project-figures.mjs "/path/to/anatomy/kit/iso-kit.mjs"` for
+To regenerate the inline SVG geometry, run `node scripts/build-project-figures.mjs "/path/to/anatomy/kit/iso-kit.mjs"` for
 the case studies or `node scripts/build-spring-bench.mjs "/path/to/anatomy/kit/iso-kit.mjs"` for the spring bench.
 
 # Demo files

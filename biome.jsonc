@@ -5,7 +5,7 @@
     "ignoreUnknown": true,
     // routeTree.gen.ts is machine-written; styles.css uses Tailwind v4 at-rules
     // Biome's CSS parser can't handle yet.
-    "includes": ["**", "!src/routeTree.gen.ts", "!**/*.gen.ts", "!src/styles.css"]
+    "includes": ["**", "!src/routeTree.gen.ts", "!**/*.gen.ts", "!**/*.gen.tsx", "!src/styles.css"]
   },
   "formatter": {
     "enabled": true,

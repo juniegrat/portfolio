@@ -1,0 +1,89 @@
+.anatomy-diagram {
+  --bench-top: var(--raised);
+  --bench-shade-0: var(--line);
+  --bench-shade-1: var(--sunken);
+  --bench-shade-2: var(--sunken);
+  --bench-shade-3: var(--raised);
+}
+
+@supports (color: color-mix(in srgb, black, white)) {
+  .anatomy-diagram {
+    --bench-top: color-mix(in srgb, var(--ink) 9%, var(--sunken));
+    --bench-shade-0: color-mix(in srgb, var(--ink) 24%, var(--sunken));
+    --bench-shade-1: color-mix(in srgb, var(--ink) 18%, var(--sunken));
+    --bench-shade-2: color-mix(in srgb, var(--ink) 13%, var(--sunken));
+    --bench-shade-3: color-mix(in srgb, var(--ink) 6%, var(--sunken));
+  }
+}
+
+.anatomy-diagram .iso-fill {
+  fill: var(--sunken);
+}
+
+.anatomy-diagram .iso-top {
+  fill: var(--bench-top);
+}
+
+.anatomy-diagram .iso-shade[data-shade="0"] {
+  fill: var(--bench-shade-0);
+}
+
+.anatomy-diagram .iso-shade[data-shade="1"] {
+  fill: var(--bench-shade-1);
+}
+
+.anatomy-diagram .iso-shade[data-shade="2"] {
+  fill: var(--bench-shade-2);
+}
+
+.anatomy-diagram .iso-shade[data-shade="3"] {
+  fill: var(--bench-shade-3);
+}
+
+.anatomy-diagram [data-lit] > .iso-top {
+  fill: color-mix(in srgb, var(--accent) 23%, var(--bench-top));
+}
+
+.anatomy-diagram [data-lit] > .iso-shade {
+  fill: color-mix(in srgb, var(--accent) 16%, var(--bench-shade-1));
+}
+
+.anatomy-diagram .iso-line {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.anatomy-diagram .iso-line[data-tone="lo"] {
+  stroke: color-mix(in srgb, var(--ink-faint) 68%, var(--sunken));
+}
+
+.anatomy-diagram .iso-line[data-tone="mid"] {
+  stroke: var(--ink-faint);
+}
+
+.anatomy-diagram .iso-line[data-tone="hi"] {
+  stroke: var(--ink-muted);
+}
+
+.anatomy-diagram [data-lit] > .iso-edge {
+  stroke: var(--accent);
+  stroke-width: 1.15;
+}
+
+.anatomy-diagram path {
+  vector-effect: non-scaling-stroke;
+}
+
+.anatomy-diagram .iso-dots {
+  fill: var(--ink-muted);
+}
+
+.anatomy-diagram .iso-halo {
+  fill: var(--ink);
+  filter: blur(7px);
+  opacity: 0.16;
+  transform: translateY(3px);
+}
